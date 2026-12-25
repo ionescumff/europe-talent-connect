@@ -25,6 +25,7 @@ export type Database = {
           entity_id: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_email?: string | null
@@ -57,6 +58,7 @@ export type Database = {
           id: string
           kind: string
         }
+        ComputedFields: never
         Insert: {
           author_email?: string | null
           author_id?: string
@@ -104,6 +106,7 @@ export type Database = {
           sector: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           applied_job?: string | null
           assigned_to?: string | null
@@ -157,6 +160,7 @@ export type Database = {
           status: string
           subject: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           company: string
@@ -199,6 +203,7 @@ export type Database = {
           sectors: string[]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           city?: string | null
@@ -229,6 +234,7 @@ export type Database = {
           created_at: string
           job_id: string
         }
+        ComputedFields: never
         Insert: {
           candidate_id: string
           created_at?: string
@@ -266,6 +272,7 @@ export type Database = {
           job_slug: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           city?: string | null
@@ -314,9 +321,10 @@ export type Database = {
           status: string
           tasks: string[]
           title: string
-          translations: Json
+          translations: NonNullable<Json>
           transport: string | null
         }
+        ComputedFields: never
         Insert: {
           benefits?: string[]
           city: string
@@ -344,7 +352,7 @@ export type Database = {
           status?: string
           tasks?: string[]
           title: string
-          translations?: Json
+          translations?: NonNullable<Json>
           transport?: string | null
         }
         Update: {
@@ -374,7 +382,7 @@ export type Database = {
           status?: string
           tasks?: string[]
           title?: string
-          translations?: Json
+          translations?: NonNullable<Json>
           transport?: string | null
         }
         Relationships: []
@@ -386,6 +394,7 @@ export type Database = {
           id: string
           phone: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string
@@ -415,6 +424,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_email?: string | null
           actor_id?: string | null
@@ -453,6 +463,7 @@ export type Database = {
           manager_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -475,6 +486,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -500,6 +512,7 @@ export type Database = {
           phone: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           company: string
@@ -543,7 +556,7 @@ export type Database = {
         Args: { _candidate: string; _user_id: string }
         Returns: boolean
       }
-      candidate_portal_data: { Args: never; Returns: Json }
+      candidate_portal_data: { Args: Record<PropertyKey, never>; Returns: Json }
       claim_lead: { Args: { _id: string; _table: string }; Returns: boolean }
       has_role: {
         Args: {
